@@ -89,8 +89,8 @@ nav ul a:hover{color:var(--text)}
 
 /* sobre mí */
 .about{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center;margin-top:28px}
-.avatar{width:200px;aspect-ratio:1;border-radius:24px;display:grid;place-items:center;font:700 3.4rem ui-monospace,Consolas,monospace;
-  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--on-accent);box-shadow:0 20px 50px -20px var(--accent)}
+.avatar{width:200px;height:200px;object-fit:cover;border-radius:24px;display:block;
+  border:2px solid var(--border);box-shadow:0 20px 50px -20px var(--accent)}
 .about p{color:var(--muted);margin-bottom:14px;max-width:64ch}
 .facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .facts li{font-size:.86rem;padding:6px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--text)}
@@ -128,7 +128,7 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
 
 @media (max-width:720px){
   .about{grid-template-columns:1fr;gap:24px}
-  .avatar{width:120px;font-size:2.3rem;border-radius:18px}
+  .avatar{width:120px;height:120px;border-radius:18px}
 }
 @media (max-width:560px){
   html{scroll-padding-top:104px}
@@ -200,7 +200,7 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
       <span class="eyebrow">Sobre mí</span>
       <h2>Herramientas pequeñas, útiles</h2>
       <div class="about">
-        <div class="avatar" aria-hidden="true">FZ</div>
+        <img class="avatar" src="assets/foto.jpg" width="460" height="460" loading="lazy" alt="Foto de Francisco Zerpa">
         <div>
           <p>Trabajo en TI desde hace más de diez años. Me muevo entre desarrollo web, scripts en Python y aplicaciones para Android, y ahora estoy profundizando en React.</p>
           <p>Me gusta convertir problemas cotidianos en herramientas pequeñas y útiles: un organizador de archivos para carpetas desordenadas, un recordatorio de pausas, un launcher a mi gusto. Casi todo lo que ves aquí nació de una necesidad propia.</p>
