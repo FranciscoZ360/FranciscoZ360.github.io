@@ -5,24 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Francisco Zerpa · Portfolio</title>
 <meta name="description" content="Portfolio de Francisco Zerpa: profesional de TI con más de 10 años de experiencia en desarrollo web, Python y Android. Chile.">
+<link rel="canonical" href="https://franciscoz360.github.io/">
+<meta name="theme-color" content="#0b0e14">
 <meta property="og:title" content="Francisco Zerpa · Portfolio">
-<meta property="og:description" content="Desarrollo web, Python y Android. Proyectos y contacto.">
+<meta property="og:description" content="Desarrollo web, Python y Android. Proyectos, habilidades y contacto.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://franciscoz360.github.io/">
+<meta property="og:image" content="https://franciscoz360.github.io/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e1116'/><text x='50' y='68' font-size='56' text-anchor='middle' font-family='monospace' font-weight='700' fill='%2338bdf8'>FZ</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Francisco Zerpa","url":"https://franciscoz360.github.io/","jobTitle":"Profesional de TI","address":{"@type":"PostalAddress","addressCountry":"CL"},"sameAs":["https://github.com/FranciscoZ360","https://www.linkedin.com/in/francisco-zerpa/"]}
+</script>
+<script>
+  // Aplica el tema guardado antes de pintar para evitar un parpadeo.
+  try { if (localStorage.getItem('tema') === 'claro') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
 <style>
 :root{
-  --bg:#0b0e14; --surface:#131822; --surface-2:#192030; --border:#222b3d;
-  --text:#e6eaf2; --muted:#93a0b8; --accent:#38bdf8; --accent-2:#a78bfa;
+  --bg:#0b0e14; --bg-rgb:11,14,20; --surface:#131822; --surface-2:#192030; --border:#222b3d;
+  --text:#e6eaf2; --muted:#93a0b8; --accent:#38bdf8; --accent-2:#a78bfa; --on-accent:#04121c;
   --radius:14px; --max:1080px;
 }
+:root[data-theme="light"]{
+  --bg:#f5f7fb; --bg-rgb:245,247,251; --surface:#ffffff; --surface-2:#eaeff7; --border:#d8dfeb;
+  --text:#0f172a; --muted:#55627a; --accent:#0369a1; --accent-2:#6d28d9; --on-accent:#ffffff;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{
   background:var(--bg);color:var(--text);
   font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  -webkit-font-smoothing:antialiased;
+  -webkit-font-smoothing:antialiased;transition:background .25s,color .25s;
 }
 a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:8px;font-weight:600;z-index:100}
+.skip:focus{top:12px}
 .wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
 section{padding:84px 0}
 h1,h2,h3{line-height:1.2;letter-spacing:-.02em}
@@ -33,16 +55,24 @@ h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:10px}
 /* fondo: lluvia de píxeles */
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 #bg-fade{position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 0%,transparent 30%,rgba(11,14,20,.7) 100%)}
+  background:radial-gradient(ellipse at 50% 0%,transparent 30%,rgba(var(--bg-rgb),.7) 100%)}
 
 /* nav */
-header{position:sticky;top:0;z-index:10;background:rgba(11,14,20,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+header{position:sticky;top:0;z-index:10;background:rgba(var(--bg-rgb),.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
 .logo{font:700 1.05rem ui-monospace,Consolas,monospace}
 .logo span{color:var(--accent)}
-nav ul{display:flex;gap:26px;list-style:none}
+.nav-r{display:flex;align-items:center;gap:22px}
+nav ul{display:flex;gap:22px;list-style:none}
 nav ul a{color:var(--muted);font-size:.93rem;transition:color .15s}
 nav ul a:hover{color:var(--text)}
+.tools{display:flex;gap:6px}
+.icon-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;transition:color .15s,border-color .15s}
+.icon-btn:hover{color:var(--text);border-color:var(--accent)}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn .alt{display:none}
+.icon-btn[aria-pressed="true"] .main{display:none}
+.icon-btn[aria-pressed="true"] .alt{display:block}
 
 /* hero */
 .hero{padding:110px 0 70px}
@@ -52,23 +82,33 @@ nav ul a:hover{color:var(--text)}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid var(--border);background:var(--surface);transition:transform .15s,border-color .15s}
 .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
-.btn.primary{background:var(--accent);color:#04121c;border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:56px;padding-top:28px;border-top:1px solid var(--border)}
 .stats b{display:block;font-size:1.7rem;color:var(--text)}
 .stats span{color:var(--muted);font-size:.88rem}
+
+/* sobre mí */
+.about{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center;margin-top:28px}
+.avatar{width:200px;aspect-ratio:1;border-radius:24px;display:grid;place-items:center;font:700 3.4rem ui-monospace,Consolas,monospace;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--on-accent);box-shadow:0 20px 50px -20px var(--accent)}
+.about p{color:var(--muted);margin-bottom:14px;max-width:64ch}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.facts li{font-size:.86rem;padding:6px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--text)}
 
 /* projects */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 28px}
 .chip{padding:7px 15px;border-radius:99px;border:1px solid var(--border);background:transparent;color:var(--muted);font:inherit;font-size:.88rem;cursor:pointer;transition:all .15s}
 .chip:hover{color:var(--text);border-color:var(--muted)}
-.chip.on{background:var(--accent);color:#04121c;border-color:var(--accent);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .18s,border-color .18s}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s}
 .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.thumb{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;display:block;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:11px;flex:1}
 .card h3{font-size:1.1rem}
-.card p{color:var(--muted);font-size:.94rem;flex:1}
+.card p{color:var(--muted);font-size:.93rem;flex:1}
 .tag{align-self:flex-start;font:600 .72rem/1 ui-monospace,Consolas,monospace;padding:5px 9px;border-radius:6px;background:var(--surface-2);color:var(--accent)}
-.links{display:flex;gap:16px;font-size:.9rem;font-weight:600}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
 .links a{color:var(--accent)}
 .links a:hover{text-decoration:underline}
 .card[hidden]{display:none}
@@ -86,8 +126,18 @@ nav ul a:hover{color:var(--text)}
 .contact .cta{justify-content:center}
 footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:.86rem;text-align:center}
 
-@media (max-width:640px){
-  nav ul{gap:16px}
+@media (max-width:720px){
+  .about{grid-template-columns:1fr;gap:24px}
+  .avatar{width:120px;font-size:2.3rem;border-radius:18px}
+}
+@media (max-width:560px){
+  html{scroll-padding-top:104px}
+  nav{height:auto;flex-wrap:wrap;padding:8px 0 4px;row-gap:2px}
+  .nav-r{display:contents}
+  .logo{order:1;margin-right:auto}
+  .tools{order:2}
+  nav ul{order:3;width:100%;justify-content:space-between;gap:8px}
+  nav ul a{font-size:.88rem;white-space:nowrap;display:block;padding:6px 2px}
   section{padding:60px 0}
   .hero{padding:70px 0 40px}
 }
@@ -96,18 +146,32 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
 </head>
 <body>
 
+<a class="skip" href="#proyectos">Saltar al contenido</a>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div id="bg-fade" aria-hidden="true"></div>
 
 <header>
   <div class="wrap">
     <nav aria-label="Principal">
-      <a class="logo" href="#top">&lt;<span>FZ</span>/&gt;</a>
-      <ul>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#habilidades">Habilidades</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
+      <a class="logo" href="#top" aria-label="Inicio">&lt;<span>FZ</span>/&gt;</a>
+      <div class="nav-r">
+        <ul>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="tools">
+          <button class="icon-btn" id="btn-rain" type="button" aria-pressed="false" aria-label="Pausar animación del fondo" title="Pausar animación del fondo">
+            <svg class="main" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <svg class="alt" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-theme" type="button" aria-pressed="false" aria-label="Cambiar a tema claro" title="Cambiar tema">
+            <svg class="main" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="alt" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
@@ -131,6 +195,25 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
     </div>
   </section>
 
+  <section id="sobre-mi">
+    <div class="wrap">
+      <span class="eyebrow">Sobre mí</span>
+      <h2>Herramientas pequeñas, útiles</h2>
+      <div class="about">
+        <div class="avatar" aria-hidden="true">FZ</div>
+        <div>
+          <p>Trabajo en TI desde hace más de diez años. Me muevo entre desarrollo web, scripts en Python y aplicaciones para Android, y ahora estoy profundizando en React.</p>
+          <p>Me gusta convertir problemas cotidianos en herramientas pequeñas y útiles: un organizador de archivos para carpetas desordenadas, un recordatorio de pausas, un launcher a mi gusto. Casi todo lo que ves aquí nació de una necesidad propia.</p>
+          <ul class="facts">
+            <li>📍 Chile</li>
+            <li>💼 10+ años en TI</li>
+            <li>⚛️ Aprendiendo React</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="proyectos">
     <div class="wrap">
       <span class="eyebrow">Proyectos</span>
@@ -138,83 +221,110 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
       <p class="lead">Una selección de mis repositorios públicos.</p>
 
       <div class="filters" role="group" aria-label="Filtrar proyectos">
-        <button class="chip on" data-f="all">Todos</button>
-        <button class="chip" data-f="web">Web</button>
-        <button class="chip" data-f="python">Python</button>
-        <button class="chip" data-f="android">Android</button>
+        <button class="chip on" data-f="all" aria-pressed="true">Todos</button>
+        <button class="chip" data-f="web" aria-pressed="false">Web</button>
+        <button class="chip" data-f="python" aria-pressed="false">Python</button>
+        <button class="chip" data-f="android" aria-pressed="false">Android</button>
       </div>
 
       <div class="grid" id="grid">
         <article class="card" data-c="web">
-          <span class="tag">JavaScript · React · Vite</span>
-          <h3>Paletas React</h3>
-          <p>Generador de paletas de colores con bloqueo de colores, copia de hex y guardado de paletas.</p>
-          <div class="links">
-            <a href="https://franciscoz360.github.io/paletas-react/" target="_blank" rel="noopener">Demo en vivo ↗</a>
-            <a href="https://github.com/FranciscoZ360/paletas-react" target="_blank" rel="noopener">Código ↗</a>
+          <img class="thumb" src="assets/paletas-react.jpg" width="800" height="512" loading="lazy" alt="Captura de Paletas React: cinco colores con su código hexadecimal y botones para bloquear, generar y guardar">
+          <div class="body">
+            <span class="tag">React · Vite · Vitest</span>
+            <h3>Paletas React</h3>
+            <p>Evolución de mi generador en JavaScript puro. Crea paletas de 5 colores, deja bloquear los que te gustan, copia el hexadecimal con un clic y guarda paletas en el navegador. La lógica está separada de la interfaz y cubierta con 7 pruebas.</p>
+            <div class="links">
+              <a href="https://franciscoz360.github.io/paletas-react/" target="_blank" rel="noopener">Demo en vivo ↗</a>
+              <a href="https://github.com/FranciscoZ360/paletas-react" target="_blank" rel="noopener">Código ↗</a>
+            </div>
           </div>
         </article>
 
         <article class="card" data-c="web">
-          <span class="tag">HTML · CSS · JavaScript</span>
-          <h3>Generador de Colores</h3>
-          <p>Generador de paletas de colores aleatorias que funciona directamente en el navegador.</p>
-          <div class="links">
-            <a href="https://github.com/FranciscoZ360/Generador-de-Colores" target="_blank" rel="noopener">Código ↗</a>
+          <img class="thumb" src="assets/generador-de-colores.jpg" width="800" height="450" loading="lazy" alt="Ilustración de cinco franjas de color con su código hexadecimal y un botón Generar paleta">
+          <div class="body">
+            <span class="tag">HTML · CSS · JavaScript</span>
+            <h3>Generador de Colores</h3>
+            <p>Mi primer acercamiento al DOM con JavaScript puro: paletas de colores aleatorias en el navegador, sin librerías.</p>
+            <div class="links">
+              <a href="https://franciscoz360.github.io/Generador-de-Colores/" target="_blank" rel="noopener">Demo en vivo ↗</a>
+              <a href="https://github.com/FranciscoZ360/Generador-de-Colores" target="_blank" rel="noopener">Código ↗</a>
+            </div>
           </div>
         </article>
 
         <article class="card" data-c="python">
-          <span class="tag">Python · CLI</span>
-          <h3>Organizador de archivos</h3>
-          <p>Herramienta de línea de comandos que organiza archivos por tipo, con modo simulación y deshacer.</p>
-          <div class="links">
-            <a href="https://github.com/FranciscoZ360/organizador-de-archivos" target="_blank" rel="noopener">Código ↗</a>
+          <img class="thumb" src="assets/organizador-de-archivos.jpg" width="800" height="450" loading="lazy" alt="Ilustración de una terminal que muestra archivos movidos a carpetas por tipo en modo simulación">
+          <div class="body">
+            <span class="tag">Python · CLI</span>
+            <h3>Organizador de archivos</h3>
+            <p>Ordena una carpeta en subcarpetas por tipo de archivo. Sin dependencias externas. Simula antes de mover, no sobrescribe nada y permite deshacer el último cambio. Incluye pruebas con unittest.</p>
+            <div class="links">
+              <a href="https://github.com/FranciscoZ360/organizador-de-archivos" target="_blank" rel="noopener">Código ↗</a>
+            </div>
           </div>
         </article>
 
         <article class="card" data-c="python">
-          <span class="tag">Python</span>
-          <h3>Pausas Activas</h3>
-          <p>Proyecto personal que me recuerda hacer pausas cada cierto tiempo mientras uso el computador.</p>
-          <div class="links">
-            <a href="https://github.com/FranciscoZ360/Pausas_Activas" target="_blank" rel="noopener">Código ↗</a>
+          <img class="thumb" src="assets/pausas-activas.jpg" width="800" height="450" loading="lazy" alt="Ilustración de un temporizador circular con el texto Pausa activa">
+          <div class="body">
+            <span class="tag">Python</span>
+            <h3>Pausas Activas</h3>
+            <p>Script que me recuerda hacer una pausa cada cierto tiempo mientras trabajo en el PC. Un proyecto pequeño para resolver una necesidad propia.</p>
+            <div class="links">
+              <a href="https://github.com/FranciscoZ360/Pausas_Activas" target="_blank" rel="noopener">Código ↗</a>
+            </div>
           </div>
         </article>
 
         <article class="card" data-c="python">
-          <span class="tag">Python · Blender</span>
-          <h3>Python in Blender</h3>
-          <p>Ejemplos para crear figuras geométricas por código usando la API de Python de Blender.</p>
-          <div class="links">
-            <a href="https://github.com/FranciscoZ360/Python-in-Blender" target="_blank" rel="noopener">Código ↗</a>
+          <img class="thumb" src="assets/python-in-blender.jpg" width="800" height="450" loading="lazy" alt="Ilustración de un cubo en estructura de alambre junto a código de Python para Blender">
+          <div class="body">
+            <span class="tag">Python · Blender</span>
+            <h3>Python in Blender</h3>
+            <p>Ejemplo documentado línea por línea de cómo crear figuras geométricas con la API de Python de Blender. Explicado en español e inglés.</p>
+            <div class="links">
+              <a href="https://github.com/FranciscoZ360/Python-in-Blender" target="_blank" rel="noopener">Código ↗</a>
+            </div>
           </div>
         </article>
 
         <article class="card" data-c="android">
-          <span class="tag">Java · Android</span>
-          <h3>UltraLauncher</h3>
-          <p>Launcher Android con reloj, batería, buscador y cajón de aplicaciones.</p>
-          <div class="links">
-            <a href="https://github.com/FranciscoZ360/ultralauncher" target="_blank" rel="noopener">Código ↗</a>
+          <img class="thumb" src="assets/ultralauncher.jpg" width="800" height="450" loading="lazy" alt="Ilustración de un teléfono con reloj grande, buscador y cuadrícula de aplicaciones">
+          <div class="body">
+            <span class="tag">Java · Android 8+</span>
+            <h3>UltraLauncher</h3>
+            <p>Pantalla de inicio para Android con reloj y fecha, batería, buscador de apps que ignora las tildes y cajón de aplicaciones que se actualiza solo. Se instala con el APK de Releases.</p>
+            <div class="links">
+              <a href="https://github.com/FranciscoZ360/ultralauncher/releases/latest" target="_blank" rel="noopener">Descargar APK ↗</a>
+              <a href="https://github.com/FranciscoZ360/ultralauncher" target="_blank" rel="noopener">Código ↗</a>
+            </div>
           </div>
         </article>
 
         <article class="card" data-c="android">
-          <span class="tag">Kotlin · Android</span>
-          <h3>VideoFondo</h3>
-          <p>App Android que usa un video como fondo de pantalla animado.</p>
-          <div class="links">
-            <a href="https://github.com/FranciscoZ360/VideoFondo" target="_blank" rel="noopener">Código ↗</a>
+          <img class="thumb" src="assets/videofondo.jpg" width="800" height="450" loading="lazy" alt="Ilustración de un teléfono con un video como fondo de pantalla y un botón de reproducir">
+          <div class="body">
+            <span class="tag">Kotlin · Android 8+</span>
+            <h3>VideoFondo</h3>
+            <p>Pone un video de tu teléfono como fondo de pantalla animado, en bucle y sin sonido. Se pausa cuando el fondo no se ve para ahorrar batería. Sin librerías externas y compilada con GitHub Actions.</p>
+            <div class="links">
+              <a href="https://github.com/FranciscoZ360/VideoFondo/releases/latest" target="_blank" rel="noopener">Descargar APK ↗</a>
+              <a href="https://github.com/FranciscoZ360/VideoFondo" target="_blank" rel="noopener">Código ↗</a>
+            </div>
           </div>
         </article>
 
         <article class="card" data-c="android">
-          <span class="tag">Kotlin · Android</span>
-          <h3>AudioDL</h3>
-          <p>App Android desarrollada en Kotlin.</p>
-          <div class="links">
-            <a href="https://github.com/FranciscoZ360/AudioDL" target="_blank" rel="noopener">Código ↗</a>
+          <img class="thumb" src="assets/audiodl.jpg" width="800" height="450" loading="lazy" alt="Ilustración de una forma de onda de audio con dos marcadores que delimitan el tramo recortado">
+          <div class="body">
+            <span class="tag">Kotlin · Android</span>
+            <h3>AudioDL</h3>
+            <p>App personal que extrae el audio de un video como MP3 con yt-dlp, lo reproduce y lo recorta con un editor de forma de onda. Pensada para contenido propio o con licencia libre.</p>
+            <div class="links">
+              <a href="https://github.com/FranciscoZ360/AudioDL" target="_blank" rel="noopener">Código ↗</a>
+            </div>
           </div>
         </article>
       </div>
@@ -240,7 +350,7 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
         </div>
         <div class="skill">
           <h3>Herramientas</h3>
-          <div class="pills"><span>Git</span><span>GitHub Pages</span><span>Soporte TI</span></div>
+          <div class="pills"><span>Git</span><span>GitHub Actions</span><span>GitHub Pages</span><span>Soporte TI</span></div>
         </div>
       </div>
     </div>
@@ -266,14 +376,29 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
 
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  // Filtro de proyectos
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('#grid .card');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
+    chip.classList.add('on'); chip.setAttribute('aria-pressed', 'true');
+    const f = chip.dataset.f;
+    cards.forEach(card => { card.hidden = f !== 'all' && card.dataset.c !== f; });
+  }));
+
   // Fondo: lluvia de píxeles que cae en diagonal, de la esquina superior derecha
   // a la inferior izquierda (la cuadrícula se dibuja rotada 45°).
   (() => {
     const cv = document.getElementById('bg');
     const ctx = cv.getContext('2d');
     const CELL = 12, GAP = 2;
-    const A = [56, 189, 248], B = [167, 139, 250];
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let A = [56, 189, 248], B = [167, 139, 250], GAIN = 1;   // colores y opacidad según el tema
+    let paused = false, raf = 0;
     let W, H, S, cols, rows, drops;
 
     const rnd = (a, b) => a + Math.random() * (b - a);
@@ -301,7 +426,7 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
 
     let last = 0;
     function frame(ms) {
-      const dt = Math.min((ms - last) / 1000, .05); last = ms;
+      const dt = paused ? 0 : Math.min((ms - last) / 1000, .05); last = ms;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, cv.width, cv.height);
       const dpr = cv.width / W;
@@ -312,7 +437,7 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
       const R = .7071, h = (CELL - GAP) / 2;
       for (const d of drops) {
         d.y += d.v * dt;
-        if (!still) d.a += d.w * dt;
+        d.a += d.w * dt;
         if (d.y - d.len > rows) Object.assign(d, mk(d.c, false));
         const k = d.c / cols;
         const r = A[0] + (B[0] - A[0]) * k, g = A[1] + (B[1] - A[1]) * k, b = A[2] + (B[2] - A[2]) * k;
@@ -324,7 +449,7 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
           const sx = W / 2 + (u - v) * R, sy = H / 2 + (u + v) * R;
           if (sx < -CELL || sx > W + CELL || sy < -CELL || sy > H + CELL) continue;
           const al = 1 - i / d.len;
-          ctx.fillStyle = `rgba(${r|0},${g|0},${b|0},${(i === 0 ? .9 : al * al * .55).toFixed(3)})`;
+          ctx.fillStyle = `rgba(${r|0},${g|0},${b|0},${((i === 0 ? .9 : al * al * .55) * GAIN).toFixed(3)})`;
           // cuadrado girado: cada píxel de la estela lleva un ángulo algo distinto
           const t = d.a + i * .3, c = Math.cos(t) * h, n = Math.sin(t) * h;
           ctx.beginPath();
@@ -336,20 +461,60 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
           ctx.fill();
         }
       }
-      if (!still) requestAnimationFrame(frame);
+      raf = paused ? 0 : requestAnimationFrame(frame);
     }
     resize();
-    addEventListener('resize', () => { resize(); if (still) frame(performance.now()); });
-    requestAnimationFrame(frame);
+    addEventListener('resize', () => { resize(); if (paused) frame(performance.now()); });
+    raf = requestAnimationFrame(frame);
+
+    // Control desde fuera: pausar/reanudar y cambiar la paleta según el tema.
+    window.pixelRain = {
+      setPaused(p) {
+        paused = p;
+        cancelAnimationFrame(raf);
+        if (p) frame(performance.now());                 // deja un cuadro estático
+        else { last = performance.now(); raf = requestAnimationFrame(frame); }
+      },
+      setLight(light) {
+        A = light ? [3, 105, 161] : [56, 189, 248];
+        B = light ? [109, 40, 217] : [167, 139, 250];
+        GAIN = light ? .5 : 1;
+        if (paused) frame(performance.now());
+      }
+    };
   })();
-  const chips = document.querySelectorAll('.chip');
-  const cards = document.querySelectorAll('#grid .card');
-  chips.forEach(chip => chip.addEventListener('click', () => {
-    chips.forEach(c => c.classList.remove('on'));
-    chip.classList.add('on');
-    const f = chip.dataset.f;
-    cards.forEach(card => { card.hidden = f !== 'all' && card.dataset.c !== f; });
-  }));
+
+  // Tema claro/oscuro
+  const root = document.documentElement;
+  const btnTheme = document.getElementById('btn-theme');
+  function applyTheme(light) {
+    if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+    btnTheme.setAttribute('aria-pressed', String(light));
+    const label = light ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro';
+    btnTheme.setAttribute('aria-label', label); btnTheme.title = label;
+    document.querySelector('meta[name="theme-color"]').content = light ? '#f5f7fb' : '#0b0e14';
+    window.pixelRain && window.pixelRain.setLight(light);
+  }
+  btnTheme.addEventListener('click', () => {
+    const light = root.dataset.theme !== 'light';
+    applyTheme(light); store.set('tema', light ? 'claro' : 'oscuro');
+  });
+  applyTheme(root.dataset.theme === 'light');
+
+  // Pausa del fondo (por defecto en pausa si el sistema pide menos movimiento)
+  const btnRain = document.getElementById('btn-rain');
+  function applyRain(paused) {
+    btnRain.setAttribute('aria-pressed', String(paused));
+    const label = paused ? 'Reanudar animación del fondo' : 'Pausar animación del fondo';
+    btnRain.setAttribute('aria-label', label); btnRain.title = label;
+    window.pixelRain && window.pixelRain.setPaused(paused);
+  }
+  btnRain.addEventListener('click', () => {
+    const paused = btnRain.getAttribute('aria-pressed') !== 'true';
+    applyRain(paused); store.set('fondo', paused ? 'pausa' : 'anim');
+  });
+  const saved = store.get('fondo');
+  applyRain(saved ? saved === 'pausa' : matchMedia('(prefers-reduced-motion: reduce)').matches);
 </script>
 </body>
 </html>
