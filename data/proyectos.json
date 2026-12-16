@@ -5,6 +5,16 @@
     "IUT-Proyecto_Universitario_2011",
     "Ejercicios_de_Practica.", "milauncher-releases"
   ],
+  "privados": [
+    {
+      "titulo": "MiLauncher",
+      "descripcion": "Launcher Android personal: reloj, batería, buscador y cajón de apps.",
+      "etiqueta": "Java · Android",
+      "categoria": "android",
+      "imagen": "assets/milauncher.jpg",
+      "alt": "Ilustración de la pantalla de inicio de un launcher con reloj, batería, buscador e iconos"
+    }
+  ],
   "proyectos": {
     "paletas-react": {
       "titulo": "Paletas React",

@@ -130,6 +130,20 @@ def tarjeta(repo, extra):
         </article>'''
 
 
+def tarjeta_privada(p):
+    """Tarjeta escrita a mano para un proyecto privado: sin consultas a la API ni enlace al código."""
+    e = html.escape
+    return f'''        <article class="card" data-c="{e(p["categoria"])}">
+          <img class="thumb" src="{e(p["imagen"])}" width="800" height="450" loading="lazy" alt="{e(p["alt"])}">
+          <div class="body">
+            <span class="tag">{e(p["etiqueta"])}</span>
+            <h3>{e(p["titulo"])}</h3>
+            <p>{e(p["descripcion"])}</p>
+            <small class="upd">Proyecto privado</small>
+          </div>
+        </article>'''
+
+
 def main():
     cfg = json.loads((RAIZ / "data" / "proyectos.json").read_text(encoding="utf-8"))
     ocultos = set(cfg["ocultar"])
@@ -145,7 +159,8 @@ def main():
         sys.exit("Faltan las marcas PROYECTOS en index.html.")
     antes, resto = pagina.split(INICIO, 1)
     despues = resto.split(FIN, 1)[1]
-    tarjetas = "\n\n".join(tarjeta(r, cfg["proyectos"].get(r["name"], {})) for r in visibles)
+    tarjetas = "\n\n".join([tarjeta(r, cfg["proyectos"].get(r["name"], {})) for r in visibles]
+                          + [tarjeta_privada(p) for p in cfg.get("privados", [])])
     nueva = f"{antes}{INICIO}\n{tarjetas}\n        {FIN}{despues}"
     if nueva != pagina:
         indice.write_text(nueva, encoding="utf-8", newline="\n")
