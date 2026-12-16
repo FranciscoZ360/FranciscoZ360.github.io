@@ -32,11 +32,11 @@
     },
     "Pausas_Activas": {
       "titulo": "Pausas Activas",
-      "descripcion": "Script que me recuerda hacer una pausa cada cierto tiempo mientras trabajo en el PC. Un proyecto pequeño para resolver una necesidad propia.",
+      "descripcion": "App de escritorio que me recuerda hacer pausas y tomar agua mientras trabajo, con esferas animadas, barras de progreso diarias y racha de hidratación.",
       "etiqueta": "Python",
       "categoria": "python",
       "imagen": "assets/pausas-activas.jpg",
-      "alt": "Ilustración de un temporizador circular con el texto Pausa activa"
+      "alt": "Captura de Pausas Activas con el temporizador de pausa en curso y la esfera de agua"
     },
     "Python-in-Blender": {
       "titulo": "Python in Blender",
@@ -63,9 +63,9 @@
       "alt": "Ilustración de un teléfono con un video como fondo de pantalla y un botón de reproducir"
     },
     "AudioDL": {
-      "titulo": "AudioDL",
-      "descripcion": "App personal que extrae el audio de un video como MP3 con yt-dlp, lo reproduce y lo recorta con un editor de forma de onda. Pensada para contenido propio o con licencia libre.",
-      "etiqueta": "Kotlin · Android",
+      "titulo": "El Sebastián DJ (AudioDL)",
+      "descripcion": "App personal para Android y Windows que extrae el audio de un video como MP3 con yt-dlp, lo reproduce y lo recorta con un editor de forma de onda. Pensada para contenido propio o con licencia libre.",
+      "etiqueta": "Android · Windows",
       "categoria": "android",
       "imagen": "assets/audiodl.jpg",
       "alt": "Ilustración de una forma de onda de audio con dos marcadores que delimitan el tramo recortado"

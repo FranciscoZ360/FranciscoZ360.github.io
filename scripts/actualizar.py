@@ -105,8 +105,12 @@ def tarjeta(repo, extra):
     if demo.startswith("https://"):
         enlaces.append((demo, "Demo en vivo"))
     version = pedir(f"/repos/{USUARIO}/{nombre}/releases/latest")
-    if version and any(a["name"].lower().endswith(".apk") for a in version.get("assets", [])):
-        enlaces.append((repo["html_url"] + "/releases/latest", "Descargar APK"))
+    archivos = [a["name"].lower() for a in (version or {}).get("assets", [])]
+    apk = any(n.endswith(".apk") for n in archivos)
+    exe = any(n.endswith(".exe") for n in archivos)
+    if apk or exe:
+        texto = "Descargar (Android / Windows)" if apk and exe else "Descargar APK" if apk else "Descargar para Windows"
+        enlaces.append((repo["html_url"] + "/releases/latest", texto))
     enlaces.append((repo["html_url"], "Código"))
 
     e = html.escape
