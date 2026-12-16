@@ -1,0 +1,42 @@
+name: Actualizar proyectos
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # cada 6 horas
+  workflow_dispatch:          # botón "Run workflow" en la pestaña Actions
+  push:
+    branches: [main]
+    paths: ["scripts/**", "data/**", ".github/workflows/actualizar.yml"]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: actualizar-proyectos
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerar tarjetas
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/actualizar.py
+      - name: Publicar si hubo cambios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add index.html
+          [ -d assets/auto ] && git add assets/auto
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar proyectos desde GitHub"
+          git push
+          # Los commits hechos por Actions no reconstruyen Pages solos: se pide la compilación.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
