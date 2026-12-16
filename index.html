@@ -108,6 +108,7 @@ nav ul a:hover{color:var(--text)}
 .card h3{font-size:1.1rem}
 .card p{color:var(--muted);font-size:.93rem;flex:1}
 .tag{align-self:flex-start;font:600 .72rem/1 ui-monospace,Consolas,monospace;padding:5px 9px;border-radius:6px;background:var(--surface-2);color:var(--accent)}
+.upd{color:var(--muted);font-size:.78rem;opacity:.8}
 .links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
 .links a{color:var(--accent)}
 .links a:hover{text-decoration:underline}
@@ -228,40 +229,17 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
       </div>
 
       <div class="grid" id="grid">
-        <article class="card" data-c="web">
-          <img class="thumb" src="assets/paletas-react.jpg" width="800" height="512" loading="lazy" alt="Captura de Paletas React: cinco colores con su código hexadecimal y botones para bloquear, generar y guardar">
+        <!-- PROYECTOS:INICIO -->
+        <article class="card" data-c="otros">
+          <img class="thumb" src="assets/auto/milauncher-releases.svg" width="800" height="450" loading="lazy" alt="Portada del proyecto milauncher releases">
           <div class="body">
-            <span class="tag">React · Vite · Vitest</span>
-            <h3>Paletas React</h3>
-            <p>Evolución de mi generador en JavaScript puro. Crea paletas de 5 colores, deja bloquear los que te gustan, copia el hexadecimal con un clic y guarda paletas en el navegador. La lógica está separada de la interfaz y cubierta con 7 pruebas.</p>
+            <span class="tag">Proyecto</span>
+            <h3>milauncher releases</h3>
+            <p>Instalables de MiLauncher</p>
+            <small class="upd">Actualizado: dic 2026</small>
             <div class="links">
-              <a href="https://franciscoz360.github.io/paletas-react/" target="_blank" rel="noopener">Demo en vivo ↗</a>
-              <a href="https://github.com/FranciscoZ360/paletas-react" target="_blank" rel="noopener">Código ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card" data-c="web">
-          <img class="thumb" src="assets/generador-de-colores.jpg" width="800" height="450" loading="lazy" alt="Ilustración de cinco franjas de color con su código hexadecimal y un botón Generar paleta">
-          <div class="body">
-            <span class="tag">HTML · CSS · JavaScript</span>
-            <h3>Generador de Colores</h3>
-            <p>Mi primer acercamiento al DOM con JavaScript puro: paletas de colores aleatorias en el navegador, sin librerías.</p>
-            <div class="links">
-              <a href="https://franciscoz360.github.io/Generador-de-Colores/" target="_blank" rel="noopener">Demo en vivo ↗</a>
-              <a href="https://github.com/FranciscoZ360/Generador-de-Colores" target="_blank" rel="noopener">Código ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card" data-c="python">
-          <img class="thumb" src="assets/organizador-de-archivos.jpg" width="800" height="450" loading="lazy" alt="Ilustración de una terminal que muestra archivos movidos a carpetas por tipo en modo simulación">
-          <div class="body">
-            <span class="tag">Python · CLI</span>
-            <h3>Organizador de archivos</h3>
-            <p>Ordena una carpeta en subcarpetas por tipo de archivo. Sin dependencias externas. Simula antes de mover, no sobrescribe nada y permite deshacer el último cambio. Incluye pruebas con unittest.</p>
-            <div class="links">
-              <a href="https://github.com/FranciscoZ360/organizador-de-archivos" target="_blank" rel="noopener">Código ↗</a>
+              <a href="https://github.com/FranciscoZ360/milauncher-releases/releases/latest" target="_blank" rel="noopener">Descargar APK ↗</a>
+              <a href="https://github.com/FranciscoZ360/milauncher-releases" target="_blank" rel="noopener">Código ↗</a>
             </div>
           </div>
         </article>
@@ -272,46 +250,9 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
             <span class="tag">Python</span>
             <h3>Pausas Activas</h3>
             <p>Script que me recuerda hacer una pausa cada cierto tiempo mientras trabajo en el PC. Un proyecto pequeño para resolver una necesidad propia.</p>
+            <small class="upd">Actualizado: dic 2026</small>
             <div class="links">
               <a href="https://github.com/FranciscoZ360/Pausas_Activas" target="_blank" rel="noopener">Código ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card" data-c="python">
-          <img class="thumb" src="assets/python-in-blender.jpg" width="800" height="450" loading="lazy" alt="Ilustración de un cubo en estructura de alambre junto a código de Python para Blender">
-          <div class="body">
-            <span class="tag">Python · Blender</span>
-            <h3>Python in Blender</h3>
-            <p>Ejemplo documentado línea por línea de cómo crear figuras geométricas con la API de Python de Blender. Explicado en español e inglés.</p>
-            <div class="links">
-              <a href="https://github.com/FranciscoZ360/Python-in-Blender" target="_blank" rel="noopener">Código ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card" data-c="android">
-          <img class="thumb" src="assets/ultralauncher.jpg" width="800" height="450" loading="lazy" alt="Ilustración de un teléfono con reloj grande, buscador y cuadrícula de aplicaciones">
-          <div class="body">
-            <span class="tag">Java · Android 8+</span>
-            <h3>UltraLauncher</h3>
-            <p>Pantalla de inicio para Android con reloj y fecha, batería, buscador de apps que ignora las tildes y cajón de aplicaciones que se actualiza solo. Se instala con el APK de Releases.</p>
-            <div class="links">
-              <a href="https://github.com/FranciscoZ360/ultralauncher/releases/latest" target="_blank" rel="noopener">Descargar APK ↗</a>
-              <a href="https://github.com/FranciscoZ360/ultralauncher" target="_blank" rel="noopener">Código ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card" data-c="android">
-          <img class="thumb" src="assets/videofondo.jpg" width="800" height="450" loading="lazy" alt="Ilustración de un teléfono con un video como fondo de pantalla y un botón de reproducir">
-          <div class="body">
-            <span class="tag">Kotlin · Android 8+</span>
-            <h3>VideoFondo</h3>
-            <p>Pone un video de tu teléfono como fondo de pantalla animado, en bucle y sin sonido. Se pausa cuando el fondo no se ve para ahorrar batería. Sin librerías externas y compilada con GitHub Actions.</p>
-            <div class="links">
-              <a href="https://github.com/FranciscoZ360/VideoFondo/releases/latest" target="_blank" rel="noopener">Descargar APK ↗</a>
-              <a href="https://github.com/FranciscoZ360/VideoFondo" target="_blank" rel="noopener">Código ↗</a>
             </div>
           </div>
         </article>
@@ -322,11 +263,96 @@ footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font
             <span class="tag">Kotlin · Android</span>
             <h3>AudioDL</h3>
             <p>App personal que extrae el audio de un video como MP3 con yt-dlp, lo reproduce y lo recorta con un editor de forma de onda. Pensada para contenido propio o con licencia libre.</p>
+            <small class="upd">Actualizado: nov 2026</small>
             <div class="links">
+              <a href="https://github.com/FranciscoZ360/AudioDL/releases/latest" target="_blank" rel="noopener">Descargar APK ↗</a>
               <a href="https://github.com/FranciscoZ360/AudioDL" target="_blank" rel="noopener">Código ↗</a>
             </div>
           </div>
         </article>
+
+        <article class="card" data-c="web">
+          <img class="thumb" src="assets/paletas-react.jpg" width="800" height="450" loading="lazy" alt="Captura de Paletas React: cinco colores con su código hexadecimal y botones para bloquear, generar y guardar">
+          <div class="body">
+            <span class="tag">React · Vite · Vitest</span>
+            <h3>Paletas React</h3>
+            <p>Evolución de mi generador en JavaScript puro. Crea paletas de 5 colores, deja bloquear los que te gustan, copia el hexadecimal con un clic y guarda paletas en el navegador. La lógica está separada de la interfaz y cubierta con 7 pruebas.</p>
+            <small class="upd">Actualizado: oct 2026</small>
+            <div class="links">
+              <a href="https://franciscoz360.github.io/paletas-react/" target="_blank" rel="noopener">Demo en vivo ↗</a>
+              <a href="https://github.com/FranciscoZ360/paletas-react" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-c="python">
+          <img class="thumb" src="assets/organizador-de-archivos.jpg" width="800" height="450" loading="lazy" alt="Ilustración de una terminal que muestra archivos movidos a carpetas por tipo en modo simulación">
+          <div class="body">
+            <span class="tag">Python · CLI</span>
+            <h3>Organizador de archivos</h3>
+            <p>Ordena una carpeta en subcarpetas por tipo de archivo. Sin dependencias externas. Simula antes de mover, no sobrescribe nada y permite deshacer el último cambio. Incluye pruebas con unittest.</p>
+            <small class="upd">Actualizado: oct 2026</small>
+            <div class="links">
+              <a href="https://github.com/FranciscoZ360/organizador-de-archivos" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-c="android">
+          <img class="thumb" src="assets/videofondo.jpg" width="800" height="450" loading="lazy" alt="Ilustración de un teléfono con un video como fondo de pantalla y un botón de reproducir">
+          <div class="body">
+            <span class="tag">Kotlin · Android 8+</span>
+            <h3>VideoFondo</h3>
+            <p>Pone un video de tu teléfono como fondo de pantalla animado, en bucle y sin sonido. Se pausa cuando el fondo no se ve para ahorrar batería. Sin librerías externas y compilada con GitHub Actions.</p>
+            <small class="upd">Actualizado: oct 2026</small>
+            <div class="links">
+              <a href="https://github.com/FranciscoZ360/VideoFondo/releases/latest" target="_blank" rel="noopener">Descargar APK ↗</a>
+              <a href="https://github.com/FranciscoZ360/VideoFondo" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-c="web">
+          <img class="thumb" src="assets/generador-de-colores.jpg" width="800" height="450" loading="lazy" alt="Ilustración de cinco franjas de color con su código hexadecimal y un botón Generar paleta">
+          <div class="body">
+            <span class="tag">HTML · CSS · JavaScript</span>
+            <h3>Generador de Colores</h3>
+            <p>Mi primer acercamiento al DOM con JavaScript puro: paletas de colores aleatorias en el navegador, sin librerías.</p>
+            <small class="upd">Actualizado: oct 2026</small>
+            <div class="links">
+              <a href="https://franciscoz360.github.io/Generador-de-Colores/" target="_blank" rel="noopener">Demo en vivo ↗</a>
+              <a href="https://github.com/FranciscoZ360/Generador-de-Colores" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-c="android">
+          <img class="thumb" src="assets/ultralauncher.jpg" width="800" height="450" loading="lazy" alt="Ilustración de un teléfono con reloj grande, buscador y cuadrícula de aplicaciones">
+          <div class="body">
+            <span class="tag">Java · Android 8+</span>
+            <h3>UltraLauncher</h3>
+            <p>Pantalla de inicio para Android con reloj y fecha, batería, buscador de apps que ignora las tildes y cajón de aplicaciones que se actualiza solo. Se instala con el APK de Releases.</p>
+            <small class="upd">Actualizado: oct 2026</small>
+            <div class="links">
+              <a href="https://github.com/FranciscoZ360/ultralauncher/releases/latest" target="_blank" rel="noopener">Descargar APK ↗</a>
+              <a href="https://github.com/FranciscoZ360/ultralauncher" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-c="python">
+          <img class="thumb" src="assets/python-in-blender.jpg" width="800" height="450" loading="lazy" alt="Ilustración de un cubo en estructura de alambre junto a código de Python para Blender">
+          <div class="body">
+            <span class="tag">Python · Blender</span>
+            <h3>Python in Blender</h3>
+            <p>Ejemplo documentado línea por línea de cómo crear figuras geométricas con la API de Python de Blender. Explicado en español e inglés.</p>
+            <small class="upd">Actualizado: feb 2023</small>
+            <div class="links">
+              <a href="https://github.com/FranciscoZ360/Python-in-Blender" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </div>
+        </article>
+        <!-- PROYECTOS:FIN -->
       </div>
     </div>
   </section>
