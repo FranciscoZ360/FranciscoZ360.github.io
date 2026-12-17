@@ -13,6 +13,14 @@
       "categoria": "android",
       "imagen": "assets/milauncher.jpg",
       "alt": "Ilustración de la pantalla de inicio de un launcher con reloj, batería, buscador e iconos"
+    },
+    {
+      "titulo": "UltraPC Toolkit",
+      "descripcion": "Herramienta para técnicos que migra Windows a un SSD nuevo desde el propio Windows: clona discos, crea y restaura imágenes y revisa la salud del disco.",
+      "etiqueta": "C# · Windows",
+      "categoria": "otros",
+      "imagen": "assets/ultrapc-toolkit.jpg",
+      "alt": "Ilustración de un disco de origen copiándose a un SSD nuevo con una barra de progreso"
     }
   ],
   "proyectos": {
